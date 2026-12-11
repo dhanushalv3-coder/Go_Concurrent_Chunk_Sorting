@@ -3,7 +3,13 @@
 
 package main
 
-import "math"
+import (
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+	"sync"
+)
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -28,40 +34,96 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	base := len(nums) / k  // every chunk gets at least this many
+	extra := len(nums) % k // this many chunks get one more
+	chunks := make([][]int, 0, k)
+	start := 0
+	for i := 0; i < k; i++ {
+		size := base
+		if i < extra {
+			size++ // the first 'extra' chunks are one bigger
+		}
+		chunks = append(chunks, nums[start:start+size])
+		start += size
+	}
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
+// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
 func MergeTwo(a, b []int) []int {
-	// TODO
-	return nil
+	result := make([]int, 0, len(a)+len(b))
+	i, j := 0, 0
+	for i < len(a) && j < len(b) {
+		if a[i] <= b[j] {
+			result = append(result, a[i])
+			i++
+		} else {
+			result = append(result, b[j])
+			j++
+		}
+	}
+	result = append(result, a[i:]...) // whatever is left in a
+	result = append(result, b[j:]...) // whatever is left in b
+	return result
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	result := []int{}
+	for _, c := range chunks {
+		result = MergeTwo(result, c)
+	}
+	return result
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
+// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	var wg sync.WaitGroup
+	for _, c := range chunks {
+		wg.Add(1) // one more goroutine to wait for
+		go func(chunk []int) {
+			defer wg.Done() // this goroutine is finished
+			sortFn(chunk)
+		}(c)
+	}
+	wg.Wait() // wait until every goroutine has called Done
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
+// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	data := make([]int, len(nums))
+	copy(data, nums) // work on a copy so nums is not changed
+	k := ChunkCount(len(data))
+	chunks := SplitChunks(data, k)
+	SortChunks(chunks, SortChunk)
+	return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
+// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	nums := []int{}
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		line = strings.TrimSpace(line) // removes spaces, tabs and \r
+		if line == "" {
+			continue // skip blank lines (they still count for line numbers)
+		}
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, n)
+	}
+	return nums, nil
 }
