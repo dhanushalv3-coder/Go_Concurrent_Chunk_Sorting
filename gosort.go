@@ -1,5 +1,5 @@
 // Dhanusha VeliyannoorUdhayakumar 241ADB049
-// Resources used: Claude (AI) - <link to this chat>; Tour of Go (go.dev/tour)
+// Resources used: Claude (AI) - <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>; Tour of Go (go.dev/tour)
 
 package main
 
@@ -23,7 +23,7 @@ const (
 
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
-// AI (Claude): prompt "step by step instructions for this assignment" Link: <link to this chat>
+// AI (Claude): prompt "step by step instructions for this assignment" Link: <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>
 func ChunkCount(n int) int {
 	k := int(math.Ceil(math.Sqrt(float64(n)))) // ceil(sqrt(n))
 	if k < 4 {
@@ -34,7 +34,7 @@ func ChunkCount(n int) int {
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
-// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
+// AI (Claude): Link: <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>
 func SplitChunks(nums []int, k int) [][]int {
 	base := len(nums) / k  // every chunk gets at least this many
 	extra := len(nums) % k // this many chunks get one more
@@ -52,7 +52,7 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
-// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
+// AI (Claude): Link: <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
@@ -71,7 +71,7 @@ func MergeTwo(a, b []int) []int {
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
-// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
+// AI (Claude): Link: <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>
 func MergeAll(chunks [][]int) []int {
 	result := []int{}
 	for _, c := range chunks {
@@ -82,7 +82,7 @@ func MergeAll(chunks [][]int) []int {
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
-// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
+// AI (Claude):Link: <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	var wg sync.WaitGroup
 	for _, c := range chunks {
@@ -98,7 +98,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
-// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
+// AI (Claude):Link: <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>
 func ConcurrentSort(nums []int) []int {
 	data := make([]int, len(nums))
 	copy(data, nums) // work on a copy so nums is not changed
@@ -110,7 +110,7 @@ func ConcurrentSort(nums []int) []int {
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
-// AI (Claude): prompt "give me code corrected" Link: <link to this chat>
+// AI (Claude): Link: <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>
 func ParseNumbers(text string) ([]int, error) {
 	nums := []int{}
 	lines := strings.Split(text, "\n")
