@@ -1,5 +1,5 @@
 // Dhanusha VeliyannoorUdhayakumar 241ADB049
-// Resources used: Claude (Anthropic AI) for explanations and hints, conversations: <https://claude.ai/share/2d033d22-92d5-448d-8282-9914b6aec558> and <https://claude.ai/share/f1df183a-170a-4ad7-857f-3b35fd67cc5c>; Tour of Go (go.dev/tour)
+// Resources used: AI (Claude) for explanations and hints, conversations: <https://claude.ai/share/2d033d22-92d5-448d-8282-9914b6aec558>; Tour of Go (go.dev/tour)
 
 package main
 
