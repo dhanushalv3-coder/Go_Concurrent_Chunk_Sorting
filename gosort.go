@@ -1,6 +1,5 @@
 // Dhanusha VeliyannoorUdhayakumar 241ADB049
-// Resources used: AI (Claude):this is the assignment i want to do give me step by step instructions
-<https://claude.ai/share/2d033d22-92d5-448d-8282-9914b6aec558>; Tour of Go (go.dev/tour)
+// Resources used: AI (Claude) for explanations and hints, conversations: <https://claude.ai/share/2d033d22-92d5-448d-8282-9914b6aec558>; Tour of Go (go.dev/tour)
 
 package main
 
